@@ -1,0 +1,1 @@
+CoruFrame is unofficial and not affiliated with Digital Extremes. GPL-3.0-only, except the Warframe art and game data. See the [repository](https://github.com/coruscnium/CoruFrame) for the licence and the third-party notices.
