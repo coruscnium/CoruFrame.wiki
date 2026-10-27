@@ -25,7 +25,7 @@ Add the input, then import the module:
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     coruframe = {
-      url = "github:coruscnium/CoruFrame";
+      url = "github:coruscnium/CoruFrame/v1.0.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -85,10 +85,12 @@ nixpkgs.overlays = [ inputs.coruframe.overlays.default ];
 environment.systemPackages = [ pkgs.coruframe-app ];
 ```
 
+The input pins a release tag, so `nix flake update` stays on that version until you bump the ref yourself.
+
 ```sh
 # no config at all
-nix run github:coruscnium/CoruFrame
-nix profile install github:coruscnium/CoruFrame#coruframe-app
+nix run github:coruscnium/CoruFrame/v1.0.1
+nix profile install github:coruscnium/CoruFrame/v1.0.1#coruframe-app
 ```
 
 `coruframe-app` installs both `coruframe-app` and `coruframe`.
