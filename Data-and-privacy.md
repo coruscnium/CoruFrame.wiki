@@ -90,4 +90,4 @@ What happens next:
 
 A snapshot written by a newer schema is marked as newer and its unknown sections are ignored.
 
-The snapshot is EULA §2.h grey area and host-observable. See [Safety](Safety).
+The snapshot is EULA §7 grey area and host-observable. See [Safety](Safety).

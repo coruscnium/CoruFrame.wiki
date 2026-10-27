@@ -21,7 +21,7 @@ The opt-in snapshot reads the game process memory for the same inventory data Ov
 
 - off for fresh installs;
 - local-only and read-only (`O_RDONLY`, no tracer, no writes);
-- named on its consent screen, including EULA §2.h.
+- named on its consent screen, including EULA §7.
 
 It is a grey area, it is host-observable, and it is not "undetectable". This project does not claim that it is. If you do not want that trade, leave the snapshot off and use the log-ledger features only.
 
