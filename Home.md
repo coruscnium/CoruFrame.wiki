@@ -12,12 +12,13 @@ Current release: 1.0.1.
 
 - [Installation](Installation): NixOS, home-manager, other distributions and a manual build.
 - [Usage](Usage): first run, the command list, the portal grant and the reward HUD.
-- [Compatibility](Compatibility): sessions, compositors, tools and the capture backends.
+- [Compatibility](Compatibility): sessions, compositors, the layer-shell HUD and the portal capture.
 - [Troubleshooting](Troubleshooting): a HUD that does not appear, a blank window, log paths and common questions.
 
 ## Supported setup
 
 - KDE Plasma Wayland is the verified setup. Other compositors with `wlr-layer-shell` (sway, Hyprland) can run the HUD but have no live sign-off; treat them as best-effort.
+- The HUD is drawn with `wlr-layer-shell`; the frame is captured through `xdg-desktop-portal` ScreenCast and PipeWire. No compositor screenshot tools are used.
 - English game UI at 100% scale.
 - Tesseract with `eng` for the reward OCR.
 - A frame wide enough for the card row. The row scales with height and is centered; the live calibration is 3440x1440, and the geometry is unit-tested at 1920x1080, 2560x1440, 2560x1600 and 3440x1440.

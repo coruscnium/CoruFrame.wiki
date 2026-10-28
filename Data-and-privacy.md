@@ -6,8 +6,8 @@ CoruFrame has no telemetry and no server of its own. Everything it reads stays o
 
 - Warframe's `EE.log`, a plain local file, for login, loadout, mission-end and extraction-start events.
 - Public APIs: warframe.market v2 (items, orders), warframestat drop tables and Digital Extremes' worldstate CDN.
-- Screen capture for the reward OCR. The live HUD probe normally uses the system portal's granted source (monitor or window), because that is the one source that works on every supported compositor; you grant it once in the portal picker, and `CORUFRAME_CAPTURE_CMD` can replace it for debugging.
-- The `capture` command and `probe --now` use a PID-verified Warframe window through KWin's `ScreenShot2`, sway/Hyprland geometry plus `grim`, or `xdotool` plus `maim` on X11 (`probe --now` only; the other commands refuse X11). `CORUFRAME_CAPTURE_CMD` replaces both for debugging.
+- Screen capture for the reward OCR. The app captures a single frame through the portal ScreenCast source you grant (monitor or window); the HUD is drawn with `wlr-layer-shell` and is not a capture. `CORUFRAME_CAPTURE_CMD` can replace the frame source for debugging.
+- The CLI debug commands `capture` and `probe --now` can use compositor-specific backends instead (KWin `ScreenShot2` via `kdotool`, `grim`, `xdotool`); the app never calls them.
 
 Without the opt-in snapshot it reads no game memory at all. It never writes game memory, never injects into the game, never synthesizes input and never modifies game files.
 

@@ -6,7 +6,7 @@ CoruFrame is unofficial, not affiliated with and not endorsed by Digital Extreme
 
 - It reads Warframe's `EE.log`, a plain local text file.
 - It calls public APIs for item data, drop tables and market prices.
-- It captures the screen for the reward OCR, using the source you grant once in the system portal.
+- It captures the frame for the reward OCR, using the source you grant once in the system portal. The HUD itself is a `wlr-layer-shell` overlay; only the frame is captured.
 - It never writes game memory, never injects into the game, never synthesizes input and never modifies game files.
 
 The opt-in inventory snapshot is the only memory read. It is described below.

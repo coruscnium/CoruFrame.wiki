@@ -4,13 +4,15 @@ Official support is the Nix flake. It produces the desktop app, the CLI, the des
 
 ## Requirements
 
-- A Wayland session. KDE Plasma Wayland is the verified setup; sway and Hyprland are best-effort. GNOME/Mutter has no `wlr-layer-shell` and gets no HUD. X11 and XWayland are not supported for the app or the HUD; a Proton game may run under XWayland.
+- A Wayland session with a `wlr-layer-shell` compositor for the HUD display. KDE Plasma Wayland is verified; sway and Hyprland are best-effort. GNOME/Mutter gets no HUD. X11 and XWayland are refused for the app and the HUD; a Proton game may run under XWayland.
 - The English game UI at 100% scale. Other languages and scales are not calibrated.
 - Tesseract with `eng` for the reward HUD. The Nix package carries both; a manual build needs `tesseract` on `PATH`.
-- GTK 4.14 or newer, `gtk4-layer-shell` and PipeWire for the HUD and the portal capture. The Nix package supplies them.
+- GTK 4.14 or newer and `gtk4-layer-shell` for the HUD display; PipeWire and a ScreenCast portal (version 4+) for the frame capture. The Nix package supplies the libraries; the portal is your desktop's service.
 - `curl` on `PATH`. Every HTTP call shells out to it; the Nix wrappers do not bundle it.
 
-`coruframe doctor` prints the session and desktop, Wayland state, package flavour, portal version/sources and backend, PipeWire, OCR readiness, layer-shell support, Secret Service presence, Tesseract, snapshot state, capture-token presence and the cache/config/data modes. Run it first when something does not work, and include its output in a bug report. See [Compatibility](Compatibility) for the matrix.
+The HUD uses no compositor screenshot tools. Install your desktop's ScreenCast portal: `xdg-desktop-portal-kde` on Plasma, `xdg-desktop-portal-wlr` on sway, `xdg-desktop-portal-hyprland` on Hyprland. PipeWire must be running.
+
+`coruframe doctor` prints the session and desktop, Wayland state, package flavour, portal version/sources and backend, PipeWire, OCR readiness, layer-shell support, Secret Service presence, Tesseract, snapshot state, capture-token presence and the cache/config/data modes. Run it first when something does not work, and include its output in a bug report. See [Compatibility](Compatibility) for the display and capture requirements.
 
 ## Nix
 

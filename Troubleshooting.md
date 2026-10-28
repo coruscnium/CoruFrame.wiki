@@ -6,13 +6,14 @@ Start with `coruframe doctor`. It prints the session and desktop, Wayland state,
 
 Check, in order:
 
-1. **Compositor.** The HUD needs `wlr-layer-shell`. KDE Plasma Wayland, sway and Hyprland have it. GNOME/Mutter does not; the HUD will not work there. `coruframe doctor` reports layer-shell support, and the app disables the HUD toggle when it is missing.
+1. **Display.** The HUD is a `wlr-layer-shell` panel. KDE Plasma Wayland, sway and Hyprland have it. GNOME/Mutter does not; the HUD will not work there. `coruframe doctor` reports layer-shell support, and the app disables the HUD toggle when it is missing.
 2. **Session.** The app needs a Wayland session. X11 and XWayland are not supported for the app; a Proton game may still run under XWayland.
 3. **Game UI.** Only the English UI at 100% scale is calibrated. Another language or scale can produce `?` or no cards.
 4. **Tesseract.** It must be installed with `eng`. `doctor` reports whether the binary and the model are both present.
-5. **Portal grant.** The live probe uses the source you granted in the system portal. If the grant is stale or the wrong window was chosen, choose the Warframe window or the monitor it fills again.
-6. **Frame shape.** The card row scales with frame height and is centered on the width; a frame too narrow for the row produces no HUD instead of a wrong crop. The live calibration is 3440x1440, and 1920x1080, 2560x1440, 2560x1600 and 3440x1440 pass the geometry tests.
-7. **The toggle.** Settings → Reward HUD must be on. It starts one `coruframe probe --hud` child and remembers the choice.
+5. **Capture grant.** The frame comes from the portal ScreenCast source you granted, not from the HUD. If the grant is stale or the wrong source was chosen, open Settings → Reward HUD → **Choose source…** and grant the game monitor or the fullscreen game window again. The portal needs PipeWire and ScreenCast version 4 or newer.
+6. **Monitor.** The HUD draws on the monitor selected in Settings → Reward HUD. If the portal source is a different monitor, grant the one the HUD uses.
+7. **Frame shape.** The card row scales with frame height and is centered on the width; a frame too narrow for the row produces no HUD instead of a wrong crop. The live calibration is 3440x1440, and 1920x1080, 2560x1440, 2560x1600 and 3440x1440 pass the geometry tests.
+8. **The toggle.** Settings → Reward HUD must be on. It starts one `coruframe probe --hud` child and remembers the choice.
 
 If the probe starts but exits, Settings shows the log tail and can open `~/.cache/coruframe/probe.log`. The log has the arm line, each capture, OCR text and matches, the HUD pid and the expiry.
 
@@ -33,13 +34,22 @@ The app runs native Wayland with the WebKit sandbox on and the DMA-BUF renderer.
 - A shell that replaces `XDG_DATA_DIRS` without the GSettings schemas can leave `gtk-xft-dpi` unset, after which WebKit computes a negative `devicePixelRatio` and lays the page out off-screen. The app prepends `GSETTINGS_SCHEMAS_PATH` to `XDG_DATA_DIRS` to avoid this.
 - The app forces `GDK_BACKEND=wayland` when `WAYLAND_DISPLAY` is set, so a shell that exports `GDK_BACKEND=x11` does not start the webview under XWayland.
 
-## Capture fails
+## The portal capture fails
+
+- The app captures through the portal ScreenCast source; it uses no compositor screenshot tool. Open Settings → Reward HUD → **Choose source…** and grant the game monitor or the fullscreen game window.
+- The portal backend comes from the desktop (`xdg-desktop-portal-kde` on Plasma, `xdg-desktop-portal-wlr` on sway, `xdg-desktop-portal-hyprland` on Hyprland). It needs PipeWire and ScreenCast version 4 or newer.
+- If the grant expired or was revoked, the next reward shows the picker again; cancelling leaves the old token alone.
+- `CORUFRAME_CAPTURE_CMD` replaces the frame source for the probe.
+
+## Debug capture fails (CLI only)
+
+The app never calls these commands; they are developer tools.
 
 - KWin: `kdotool` must be present. `coruframe install-desktop` adds the `ScreenShot2` allowlist entry for this binary.
 - sway: install `swaymsg` and `grim`.
 - Hyprland: install `hyprctl` and `grim`.
 - X11: the app, HUD, `capture` and `launch` refuse an X11 session. Only `probe --now` can use the X11 backend, with `xdotool` plus `maim` or ImageMagick `import`, and it is unsupported.
-- The portal path needs PipeWire. Choose the Warframe window or the monitor it fills in the picker.
+- The one-shot portal backend uses the screenshot portal, not ScreenCast.
 - `CORUFRAME_CAPTURE_CMD` overrides both paths and runs through `sh -c`. The screenshot tools and the KWin reply time out after 8 s, the override after 10 s and the portal after 15 s.
 
 ## The inventory is empty
