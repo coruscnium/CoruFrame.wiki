@@ -4,12 +4,13 @@ Official support is the Nix flake. It produces the desktop app, the CLI, the des
 
 ## Requirements
 
-- A Wayland session. KDE Plasma, sway or Hyprland for the HUD. GNOME/Mutter has no `wlr-layer-shell` and gets no HUD. X11 and XWayland are not supported for the app or the HUD; a Proton game may run under XWayland.
+- A Wayland session. KDE Plasma Wayland is the verified setup; sway and Hyprland are best-effort. GNOME/Mutter has no `wlr-layer-shell` and gets no HUD. X11 and XWayland are not supported for the app or the HUD; a Proton game may run under XWayland.
 - The English game UI at 100% scale. Other languages and scales are not calibrated.
 - Tesseract with `eng` for the reward HUD. The Nix package carries both; a manual build needs `tesseract` on `PATH`.
 - GTK 4.14 or newer, `gtk4-layer-shell` and PipeWire for the HUD and the portal capture. The Nix package supplies them.
+- `curl` on `PATH`. Every HTTP call shells out to it; the Nix wrappers do not bundle it.
 
-`coruframe doctor` prints the detected session, compositor hints, tools, capture backend, layer-shell support, Secret Service presence, OCR readiness and the cache/config/data modes. Run it first when something does not work, and include its output in a bug report. See [Compatibility](Compatibility) for the matrix.
+`coruframe doctor` prints the session and desktop, Wayland state, package flavour, portal version/sources and backend, PipeWire, OCR readiness, layer-shell support, Secret Service presence, Tesseract, snapshot state, capture-token presence and the cache/config/data modes. Run it first when something does not work, and include its output in a bug report. See [Compatibility](Compatibility) for the matrix.
 
 ## Nix
 
@@ -108,7 +109,7 @@ nix develop             # development shell (Rust, Node, pnpm, Tesseract, GTK)
 
 ## Manual build
 
-Install Rust stable, Node 18.12+ (20 recommended), pnpm 10, Tesseract with `eng`, and the Tauri Linux dependencies: WebKitGTK 4.1, GTK3, JavaScriptCoreGTK 4.1, libsoup3, librsvg2, patchelf, GTK4 4.14 or newer, `gtk4-layer-shell`, PipeWire and libclang.
+Install Rust stable, Node 20.19+ or 22.12+ (what Vite 8 requires), pnpm 10, Tesseract with `eng`, `curl` for every HTTP call, and the Tauri Linux dependencies: WebKitGTK 4.1, GTK3, JavaScriptCoreGTK 4.1, libsoup3, librsvg2, patchelf, GTK4 4.14 or newer, `gtk4-layer-shell`, PipeWire and libclang.
 
 Per distribution:
 
@@ -118,7 +119,7 @@ Per distribution:
 sudo apt install build-essential pkg-config libssl-dev libwebkit2gtk-4.1-dev \
   libgtk-3-dev libgtk-4-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev \
   librsvg2-dev patchelf libpipewire-0.3-dev libclang-dev meson ninja-build \
-  tesseract-ocr tesseract-ocr-eng libgtk4-layer-shell-dev nodejs
+  tesseract-ocr tesseract-ocr-eng libgtk4-layer-shell-dev nodejs curl
 sudo npm install -g pnpm@10
 ```
 
@@ -134,12 +135,12 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 sudo apt install build-essential pkg-config libssl-dev libwebkit2gtk-4.1-dev \
   libgtk-3-dev libgtk-4-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev \
   librsvg2-dev patchelf libpipewire-0.3-dev libclang-dev meson ninja-build \
-  tesseract-ocr tesseract-ocr-eng nodejs npm
+  tesseract-ocr tesseract-ocr-eng nodejs npm curl
 sudo npm install -g pnpm@10
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-Ubuntu 24.04 has no `gtk4-layer-shell` package; build the pinned release:
+Ubuntu 24.04 has no `gtk4-layer-shell` package; build release 1.3.0 (what the Nix package uses):
 
 ```sh
 curl -sSfL https://github.com/wmww/gtk4-layer-shell/archive/refs/tags/v1.3.0.tar.gz | tar xz
@@ -154,7 +155,7 @@ sudo ldconfig
 ```sh
 sudo pacman -S --needed base-devel rust nodejs pnpm pkgconf openssl \
   webkit2gtk-4.1 gtk3 gtk4 libsoup3 librsvg patchelf pipewire clang \
-  meson ninja tesseract tesseract-data-eng gtk4-layer-shell
+  meson ninja tesseract tesseract-data-eng gtk4-layer-shell curl
 ```
 
 **Fedora 41+**
@@ -163,7 +164,7 @@ sudo pacman -S --needed base-devel rust nodejs pnpm pkgconf openssl \
 sudo dnf install webkit2gtk4.1-devel gtk3-devel gtk4-devel libsoup3-devel \
   librsvg2-devel patchelf pipewire-devel clang-devel tesseract tesseract-langpack-eng \
   nodejs pnpm rust cargo meson ninja-build gtk4-layer-shell-devel \
-  pkgconf-pkg-config openssl-devel
+  pkgconf-pkg-config openssl-devel curl
 ```
 
 Then build and run:

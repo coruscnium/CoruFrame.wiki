@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with `coruframe doctor`. It prints the session, compositor hints, tools, capture backend, layer-shell support, Secret Service presence, OCR readiness and the cache/config/data modes. Include its output in a bug report.
+Start with `coruframe doctor`. It prints the session and desktop, Wayland state, package flavour, portal version/sources and backend, PipeWire, OCR readiness, layer-shell support, Secret Service presence, Tesseract, snapshot state, capture-token presence and the cache/config/data modes. Include its output in a bug report.
 
 ## The HUD does not appear
 
@@ -11,7 +11,7 @@ Check, in order:
 3. **Game UI.** Only the English UI at 100% scale is calibrated. Another language or scale can produce `?` or no cards.
 4. **Tesseract.** It must be installed with `eng`. `doctor` reports whether the binary and the model are both present.
 5. **Portal grant.** The live probe uses the source you granted in the system portal. If the grant is stale or the wrong window was chosen, choose the Warframe window or the monitor it fills again.
-6. **Frame shape.** A frame whose card row does not fit produces no HUD instead of a wrong crop. 16:9 is the live-validated family.
+6. **Frame shape.** The card row scales with frame height and is centered on the width; a frame too narrow for the row produces no HUD instead of a wrong crop. The live calibration is 3440x1440, and 1920x1080, 2560x1440, 2560x1600 and 3440x1440 pass the geometry tests.
 7. **The toggle.** Settings → Reward HUD must be on. It starts one `coruframe probe --hud` child and remembers the choice.
 
 If the probe starts but exits, Settings shows the log tail and can open `~/.cache/coruframe/probe.log`. The log has the arm line, each capture, OCR text and matches, the HUD pid and the expiry.
@@ -38,9 +38,9 @@ The app runs native Wayland with the WebKit sandbox on and the DMA-BUF renderer.
 - KWin: `kdotool` must be present. `coruframe install-desktop` adds the `ScreenShot2` allowlist entry for this binary.
 - sway: install `swaymsg` and `grim`.
 - Hyprland: install `hyprctl` and `grim`.
-- X11: install `xdotool` plus `maim` or ImageMagick `import`.
-- The portal path needs PipeWire. KDE rejects the `ActiveWindow` shortcut; pick the window or monitor explicitly.
-- `CORUFRAME_CAPTURE_CMD` overrides both paths and runs through `sh -c`. A compositor call times out after 8 s, the override after 10 s and the portal after 15 s.
+- X11: the app, HUD, `capture` and `launch` refuse an X11 session. Only `probe --now` can use the X11 backend, with `xdotool` plus `maim` or ImageMagick `import`, and it is unsupported.
+- The portal path needs PipeWire. Choose the Warframe window or the monitor it fills in the picker.
+- `CORUFRAME_CAPTURE_CMD` overrides both paths and runs through `sh -c`. The screenshot tools and the KWin reply time out after 8 s, the override after 10 s and the portal after 15 s.
 
 ## The inventory is empty
 

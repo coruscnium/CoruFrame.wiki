@@ -6,14 +6,14 @@ CoruFrame has no telemetry and no server of its own. Everything it reads stays o
 
 - Warframe's `EE.log`, a plain local file, for login, loadout, mission-end and extraction-start events.
 - Public APIs: warframe.market v2 (items, orders), warframestat drop tables and Digital Extremes' worldstate CDN.
-- Screen capture for the reward OCR. The live HUD probe always uses the system portal's granted source (monitor or window), because that is the one source that works on every supported compositor; you grant it once in the portal picker.
-- The `capture` command and `probe --now` use a PID-verified Warframe window through KWin's `ScreenShot2`, sway/Hyprland geometry plus `grim`, or `xdotool` plus `maim` on X11. `CORUFRAME_CAPTURE_CMD` replaces both for debugging.
+- Screen capture for the reward OCR. The live HUD probe normally uses the system portal's granted source (monitor or window), because that is the one source that works on every supported compositor; you grant it once in the portal picker, and `CORUFRAME_CAPTURE_CMD` can replace it for debugging.
+- The `capture` command and `probe --now` use a PID-verified Warframe window through KWin's `ScreenShot2`, sway/Hyprland geometry plus `grim`, or `xdotool` plus `maim` on X11 (`probe --now` only; the other commands refuse X11). `CORUFRAME_CAPTURE_CMD` replaces both for debugging.
 
 Without the opt-in snapshot it reads no game memory at all. It never writes game memory, never injects into the game, never synthesizes input and never modifies game files.
 
 ## Where it is stored
 
-All directories are 0700 and files 0600.
+CoruFrame's own directories are 0700 and its files 0600.
 
 | Path | Contents |
 |---|---|
@@ -25,8 +25,9 @@ All directories are 0700 and files 0600.
 | `~/.cache/coruframe/probe.log` | HUD probe stages; no frame bytes or tokens |
 | `~/.cache/coruframe/ocr.log` | One JSON line per reward; rotates at 2 MB |
 | `~/.cache/coruframe/ocr-frames/`, `ocr-corpus/`, `ocr-crops/` | Opt-in debug and evaluation data |
-| `~/.config/coruframe/` | Token fallback, device id, account marker, HUD settings |
+| `~/.config/coruframe/` | Token fallback, device id, account marker, capture grant, `overlay.json`, `hud-enabled` |
 | `~/.local/share/coruframe/ledger.db` | SQLite ledger of log events |
+| `~/.local/share/xyz.coruscnium.coruframe/` | WebKit localStorage, settings and cache (tracked items, UI scale, HUD toggle) |
 
 The market token normally lives in the freedesktop Secret Service, not in `~/.config`. See [Market-account](Market-account).
 
@@ -36,7 +37,7 @@ The market token normally lives in the freedesktop Secret Service, not in `~/.co
 - `ocr.log` rotates at 2 MB. It holds sizes, card rectangles, OCR text and confidences, never frame bytes, player names or tokens.
 - The corpus is local-only; its frames are ignored by git and only the manifest is committed.
 - The ledger, snapshots and cache stay until you delete them.
-- Removing everything means deleting `~/.cache/coruframe`, `~/.config/coruframe` and `~/.local/share/coruframe`, and disconnecting the market account first so the wallet entry is removed.
+- Removing everything means deleting `~/.cache/coruframe`, `~/.config/coruframe`, `~/.local/share/coruframe` and `~/.local/share/xyz.coruscnium.coruframe`, and disconnecting the market account first so the wallet entry is removed.
 
 ## Debug switches
 

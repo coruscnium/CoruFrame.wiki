@@ -27,6 +27,8 @@ node scripts/check-docs.mjs
 
 The OCR corpus is local-only. A change that touches OCR runs `ocr-eval` against the local corpus and describes the result in the pull request.
 
+CI runs the same gates plus `nix build .#` on every push to `main` and every pull request. When dependencies change, run `cargo audit` against both lockfiles, `pnpm audit`, and regenerate `docs/legal/dependencies.md` with `node scripts/dependencies.mjs` after both locks are in sync. The release version check is `node scripts/version-check.mjs --tag vX.Y.Z`.
+
 ## Documentation
 
 The user guide is this GitHub wiki and is updated separately from the code. Contributor-facing records stay in the repository: `CONTRIBUTING.md`, `SECURITY.md` and `docs/legal/`.

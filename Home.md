@@ -4,7 +4,7 @@
 
 A Linux-native Warframe companion: a relic-reward HUD, an inventory ledger, a relic planner and warframe.market tools. Rust, GPL-3.0-only, no telemetry, no server.
 
-Current release: 1.0.0.
+Current release: 1.0.1.
 
 ![Collection browser](images/app-collection.png)
 
@@ -17,10 +17,10 @@ Current release: 1.0.0.
 
 ## Supported setup
 
-- KDE Plasma Wayland, sway or Hyprland. The HUD needs `wlr-layer-shell`.
+- KDE Plasma Wayland is the verified setup. Other compositors with `wlr-layer-shell` (sway, Hyprland) can run the HUD but have no live sign-off; treat them as best-effort.
 - English game UI at 100% scale.
 - Tesseract with `eng` for the reward OCR.
-- A 16:9 frame. 16:10 and 21:9 use the same card geometry but have no live sign-off yet.
+- A frame wide enough for the card row. The row scales with height and is centered; the live calibration is 3440x1440, and the geometry is unit-tested at 1920x1080, 2560x1440, 2560x1600 and 3440x1440.
 
 GNOME/Mutter has no `wlr-layer-shell` and gets no HUD. X11 and XWayland are not supported for the app; a Proton game may still run under XWayland.
 
